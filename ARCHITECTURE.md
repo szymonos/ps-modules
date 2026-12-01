@@ -3,7 +3,7 @@
 How this repository is put together: the PowerShell modules, the docs site, and the
 Python tooling that lints and publishes them. Read this when you modify module
 structure, hooks, the build pipeline, or the docs layout. For day-to-day rules see
-[`AGENTS.md`](AGENTS.md); for mistakes made before, see [`design/lessons.md`](design/lessons.md).
+[`AGENTS.md`](AGENTS.md); for the review rules, see [`REVIEW.md`](REVIEW.md).
 
 The section identifiers below (`powershell_module`, `docs_site`, `hook_inventory`,
 `skills_catalog`, `build_pipeline`) are anchors for a reviewer - human or agent - to
@@ -24,8 +24,7 @@ docs/                          MkDocs site source (one subfolder per module + in
   <module>/                    index.md overview, plus subpages for larger modules
 hooks/                         custom pre-commit hook scripts (Python)
 tests/                         Pester tests (Invoke-Pester ./tests)
-design/lessons.md              operational lessons compounded by /prepare-pr
-.claude/REVIEW-BRIEF.md        project context for the global /second-opinion skill
+REVIEW.md                      review rules (symlink to .github/copilot-instructions.md)
 module_manage.ps1              install / remove / scaffold modules
 Makefile                       primary entry point (make = help)
 pyproject.toml + uv.lock       Python deps (mkdocs, ruff, prek) managed by uv
@@ -224,10 +223,11 @@ messages).
 
 Skills are **global**: they live in `~/.claude/skills/` (symlinked from a
 separate skills repository), so the same skill works unmodified across every project.
-The only per-repo piece is `.claude/REVIEW-BRIEF.md`, the project context
-`second-opinion` reads (focus areas, do-not-flag patterns, and the "Premium review
-triggers" globs that pick the premium reviewer model); the skill itself supplies the
-output format and bias-control rules. There is no skill config file - a skill that needs other repo facts (commit convention, lint
+The only per-repo piece is `REVIEW.md`, a symlink to `.github/copilot-instructions.md`:
+the review rules that Copilot code review, `second-opinion` and Claude Code Review all
+read (defect definition, focus areas, do-not-report patterns, and the "Premium review
+triggers" globs that pick the premium reviewer model). The skills supply the output
+format and bias-control rules; `/bootstrap-review audit` prunes stale rules. There is no skill config file - a skill that needs other repo facts (commit convention, lint
 command, architecture doc) derives them from the live repo at run time.
 
 | Skill               | Bundled script(s)                                        | Purpose                                                                                                        |
