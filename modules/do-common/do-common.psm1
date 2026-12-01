@@ -56,6 +56,7 @@ $exportModuleMemberParams = @{
         # net
         'ConvertFrom-CIDR'
         'Invoke-DownloadFile'
+        'Resolve-DnsOverHttps'
         # python
         'Invoke-CertifiFixFromChain'
         'Invoke-VenvActivate'

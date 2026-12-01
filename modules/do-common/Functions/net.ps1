@@ -113,4 +113,71 @@ function Invoke-DownloadFile {
     Write-Host "File downloaded to: $destinationPath"
 }
 
+<#
+.SYNOPSIS
+Resolve DNS name over HTTPS (DoH), bypassing local/corporate DNS interception.
+
+.PARAMETER Name
+Name to resolve.
+.PARAMETER Type
+DNS record type, e.g. A, AAAA, CNAME, MX, NS, TXT, SOA, PTR, SRV, CAA.
+.PARAMETER Server
+DoH provider: Google (default), Cloudflare, or a full JSON DoH endpoint Uri.
+
+.EXAMPLE
+Resolve-DnsOverHttps -Name example.com
+Resolve-DnsOverHttps example.com -Type MX -Server Cloudflare
+#>
+function Resolve-DnsOverHttps {
+    [CmdletBinding()]
+    param (
+        [Parameter(Mandatory, Position = 0)]
+        [string]$Name,
+
+        [Parameter(Position = 1)]
+        [string]$Type = 'A',
+
+        [ArgumentCompleter({ 'Google', 'Cloudflare' })]
+        [string]$Server = 'Google'
+    )
+
+    $endpoint = switch ($Server) {
+        Google { 'https://dns.google/resolve' }
+        Cloudflare { 'https://cloudflare-dns.com/dns-query' }
+        default {
+            if ($Server -notmatch '^https://') { throw "Unknown server '$Server'. Use Google, Cloudflare or an https:// Uri." }
+            $Server
+        }
+    }
+    # numeric RR type -> name (common ones; others shown as TYPEnn)
+    $typeName = @{
+        1 = 'A'; 2 = 'NS'; 5 = 'CNAME'; 6 = 'SOA'; 12 = 'PTR'; 15 = 'MX'
+        16 = 'TXT'; 28 = 'AAAA'; 33 = 'SRV'; 257 = 'CAA'
+    }
+
+    $sep = if ($endpoint.Contains('?')) { '&' } else { '?' }
+    $uri = '{0}{1}name={2}&type={3}' -f $endpoint, $sep, [uri]::EscapeDataString($Name), [uri]::EscapeDataString($Type)
+    $resp = Invoke-RestMethod -Uri $uri -Headers @{ Accept = 'application/dns-json' }
+
+    if ($resp.Status -ne 0) {
+        $rcode = @{ 1 = 'FormErr'; 2 = 'ServFail'; 3 = 'NXDOMAIN'; 4 = 'NotImp'; 5 = 'Refused' }[[int]$resp.Status]
+        Write-Warning "$Name ($Type): $(if ($rcode) { $rcode } else { "RCODE $($resp.Status)" })"
+        return
+    }
+
+    if (-not $resp.Answer) {
+        Write-Warning "$Name ($Type): NOERROR, no records"
+        return
+    }
+
+    foreach ($ans in $resp.Answer) {
+        [PSCustomObject]@{
+            Name = if ($ans.name -eq '.') { '.' } else { $ans.name.TrimEnd('.') }
+            Type = if ($typeName[[int]$ans.type]) { $typeName[[int]$ans.type] } else { "TYPE$($ans.type)" }
+            TTL  = $ans.TTL
+            Data = $ans.data
+        }
+    }
+}
+
 Set-Alias -Name idf -Value Invoke-DownloadFile

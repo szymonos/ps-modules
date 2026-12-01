@@ -4,7 +4,7 @@
     RootModule           = 'do-common.psm1'
 
     # Version number of this module.
-    ModuleVersion        = '2.0.0'
+    ModuleVersion        = '2.1.0'
 
     # Supported PSEditions
     CompatiblePSEditions = @('Core')
@@ -78,6 +78,7 @@
         # net
         'ConvertFrom-CIDR'
         'Invoke-DownloadFile'
+        'Resolve-DnsOverHttps'
         # python
         'Invoke-CertifiFixFromChain'
         'Invoke-VenvActivate'
