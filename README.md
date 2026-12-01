@@ -79,7 +79,7 @@ everyday utilities that other modules (and your profile) can rely on.
   traversal, and certifi bundle fixing for corporate proxies.
 - **Shell helpers** - `.env` file loading, interactive selection menus, password
   generation, retry with backoff, and PSReadLine history search.
-- **Networking** - CIDR subnet resolution and file download utilities.
+- **Networking** - CIDR subnet resolution, DNS over HTTPS lookup and file download utilities.
 
 ### 🐧 do-linux
 

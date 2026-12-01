@@ -5,7 +5,7 @@ dependencies, providing certificate handling, encoding/conversion tools, environ
 logging, networking, and Python virtual environment helpers.
 
 !!! note "Module Info"
-    **Version:** 1.8.3 &middot; **PowerShell:** 7.0+ &middot; **Dependencies:** none
+    **Version:** 2.1.0 &middot; **PowerShell:** 7.0+ &middot; **Dependencies:** none
 
 ```powershell
 ./module_manage.ps1 'do-common' -CleanUp
@@ -21,12 +21,12 @@ logging, networking, and Python virtual environment helpers.
   traversal, and certifi bundle fixing for corporate proxies.
 - **Shell helpers** - `.env` file loading, interactive selection menus, password
   generation, retry with backoff, and PSReadLine history search.
-- **Networking** - CIDR subnet resolution and file download utilities.
+- **Networking** - CIDR subnet resolution, DNS over HTTPS lookup and file download utilities.
 
 ## :material-book-open-variant: Pages
 
 - :material-certificate: [Certificates](certs.md) - X509 certificate handling, PEM conversion, chain inspection
 - :material-console: [Common Utilities](common.md) - encoding, conversion, environment, shell helpers
 - :material-file-document: [Logging](logging.md) - log file management and console/file output
-- :material-web: [Networking](networking.md) - CIDR resolution and file downloads
+- :material-web: [Networking](networking.md) - CIDR resolution, DNS over HTTPS and file downloads
 - :material-language-python: [Python](python.md) - virtual environment management for venv, conda, and uv
