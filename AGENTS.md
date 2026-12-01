@@ -5,12 +5,12 @@ lint them.
 
 ## Compound knowledge
 
-Two knowledge layers beyond this file. Read on demand, not upfront:
+Two docs beyond this file. Read on demand, not upfront:
 
-| Layer                                    | When to read                                               | What it answers        |
-| ---------------------------------------- | ---------------------------------------------------------- | ---------------------- |
-| [`ARCHITECTURE.md`](ARCHITECTURE.md)     | Modifying module structure, hooks, skills, build pipeline  | How things connect     |
-| [`design/lessons.md`](design/lessons.md) | Fixing bugs, repeating a mistake, touching hooks or skills | What went wrong before |
+| Doc                                  | When to read                                              | What it answers              |
+| ------------------------------------ | --------------------------------------------------------- | ---------------------------- |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) | Modifying module structure, hooks, skills, build pipeline | How things connect           |
+| [`REVIEW.md`](REVIEW.md)             | Reviewing a change, or deciding what a reviewer flags     | What counts as a defect here |
 
 Skip both for content-only edits to existing docs, typo fixes, and conversational questions.
 
